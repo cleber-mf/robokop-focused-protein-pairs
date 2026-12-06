@@ -18,7 +18,13 @@
 
 set -Eeuo pipefail
 
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Slurm executes a spool copy of this script, so BASH_SOURCE is not the
+# repository path. Submit from the repository root (or set ROBO_PROJECT_DIR).
+PROJECT_DIR="${ROBO_PROJECT_DIR:-${SLURM_SUBMIT_DIR:-}}"
+if [[ -z "${PROJECT_DIR}" || ! -f "${PROJECT_DIR}/robokop_extract_protein_drug_disease.py" ]]; then
+  printf '%s\n' "ERROR: Submit from the repository root, or set ROBO_PROJECT_DIR to that directory." >&2
+  exit 2
+fi
 ENV_PREFIX="${ROBO_CONDA_ENV:-/nas/longleaf/home/cleber/conda-envs/robokop-proteome}"
 ROBO_RUN_DIR="${ROBO_RUN_DIR:-/users/c/l/cleber/robokop_focused_protein_pairs/focused_pairs}"
 

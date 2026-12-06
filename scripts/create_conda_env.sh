@@ -20,8 +20,11 @@ fi
 CONDA_BASE="$(conda info --base)"
 source "${CONDA_BASE}/etc/profile.d/conda.sh"
 
-if [[ -d "${ENV_PREFIX}" ]]; then
-  conda env update --prefix "${ENV_PREFIX}" --file "${PROJECT_DIR}/environment.yml" --prune
+if [[ -d "${ENV_PREFIX}/conda-meta" ]]; then
+  printf 'Using existing environment without changing its packages: %s\n' "${ENV_PREFIX}"
+elif [[ -e "${ENV_PREFIX}" ]]; then
+  printf 'ERROR: %s exists but is not a Conda environment.\n' "${ENV_PREFIX}" >&2
+  exit 2
 else
   conda env create --prefix "${ENV_PREFIX}" --file "${PROJECT_DIR}/environment.yml"
 fi

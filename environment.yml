@@ -1,0 +1,11 @@
+name: robokop-focused-pairs
+channels:
+  - conda-forge
+dependencies:
+  # The extractor uses only the Python standard library. These packages supply
+  # a recent Python, SQLite, and current TLS certificate chain on Longleaf.
+  - python=3.11
+  - sqlite>=3.40
+  - openssl
+  - ca-certificates
+  - pip

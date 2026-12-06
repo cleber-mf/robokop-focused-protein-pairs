@@ -1,0 +1,13 @@
+# Local environment
+.conda/
+
+# SLURM files when jobs are submitted from this project directory
+slurm-robokop-*.out
+slurm-robokop-*.err
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Extraction data must live in ROBO_RUN_DIR, not this repository
+robokop_focused_pairs/
